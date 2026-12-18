@@ -10,12 +10,10 @@ def main():
     parser.add_argument("--test", action="store_true", help="load one page per resource and start fresh")
     args = parser.parse_args()
 
-    # settings come from .dlt/config.toml, or env vars like DESTINATION_NAME=filesystem
-    destination = dlt.config["destination_name"]
-    dataset = dlt.config["dataset_name"]
 
-    # initialize pipeline 
-    pipeline = dlt.pipeline(pipeline_name="stripe", destination=destination, dataset_name=dataset)
+
+    # initialize pipeline, dest = duckdb for testing, ducklake when prod
+    pipeline = dlt.pipeline(pipeline_name="stripe_ingest", destination='duckdb', dataset_name='stripe')
 
     source = stripe()
     refresh = None
