@@ -53,14 +53,12 @@ The pipeline pulls data in two ways. Both write to the same tables.
 
 **Regular data** (charges, customers, invoices, subscriptions, coupons)
 
-- Lists each object from Stripe, filtered by its `created` time.
 - Only picks up objects **created** since the last run.
 - It does **not** see changes to old objects. A customer created last month and
   updated today will not be pulled again.
 
 **Events** (example: `customer.updated`)
 
-- Lists Stripe *events*, filtered by the event's `created` time.
 - Each event holds a full copy of the object after the change. We save that copy
   into the matching table (for example, a `customer.updated` event goes into
   `customers`).
