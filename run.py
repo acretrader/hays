@@ -16,9 +16,9 @@ def ducklake_destination():
     storage = FilesystemConfiguration(
         bucket_url=env["DUCKLAKE_BUCKET_URL"],
         credentials=AwsCredentials(
-            aws_access_key_id=env["AWS_ACCESS_KEY_ID"],
-            aws_secret_access_key=env["AWS_SECRET_ACCESS_KEY"],
-            endpoint_url=env.get("S3_ENDPOINT_URL"),  # optional, only for non-AWS S3
+            aws_access_key_id=env["ACCESS_KEY"],
+            aws_secret_access_key=env["SECRET_KEY"],
+            endpoint_url=env.get("S3_ENDPOINT_URL"), 
         ),
     )
     credentials = DuckLakeCredentials(
@@ -34,12 +34,8 @@ def main():
     parser.add_argument("--test", action="store_true", help="load one page per resource and start fresh")
     args = parser.parse_args()
 
-    # DESTINATION=ducklake for prod; defaults to local duckdb for testing
-    #if os.environ.get("DESTINATION", "duckdb") == "ducklake":
-    #    destination = ducklake_destination()
-    #else:
-    #    destination = "duckdb"
 
+# FIXME SET DESTINATION TO DUCKLAKE FOR PRODUCTION
     pipeline = dlt.pipeline(pipeline_name="stripe_ingest", destination='duckdb', dataset_name="stripe")
 
     source = stripe()

@@ -1,5 +1,0 @@
-# settings for run.py; any of these can be overridden with env vars, e.g. DESTINATION_NAME=filesystem
-
-# "duckdb" for local testing, "ducklake" when ready for prod
-destination_name = "duckdb"
-dataset_name = "stripe"
