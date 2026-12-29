@@ -43,7 +43,7 @@ We use [dlt](https://dlthub.com) because:
 - **It handles nested data.** Lists inside an object (like discounts) become
   their own child tables, linked to the parent row.
 - **Same code, any destination.** We load to a local DuckDB file for testing
-  and to DuckLake for production, with no code change in the source.
+  and to DuckLake for production, with only minor code changes.
 - **It has a built-in dashboard** to look at the loaded data.
 
 
@@ -103,7 +103,7 @@ python run.py --test
 
 `--test` does two things:
 
-- Pulls only **one page (100 rows)** per table, so it is fast.
+- Pulls only **one page (100 rows)** per table.
 - **Starts fresh**: it drops the old tables and forgets where it left off.
 
 Data goes into a local file, `stripe_ingest.duckdb`.
